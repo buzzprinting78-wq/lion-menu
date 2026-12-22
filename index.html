@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منيو ليث | كافيه ومطعم</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 100 88" width="96" role="img" aria-label="شعار ليث">
+    <path fill="currentColor" fill-rule="evenodd" d="M50 0L100 88H0ZM50 20L17 78H83Z"/>
+    <g fill="currentColor"><path d="M37 50h6v22h-6zM49 46h6v26h-6zM55 66h22v6H55z"/><circle cx="62" cy="77" r="2.5"/><circle cx="70" cy="77" r="2.5"/></g>
+    <g fill="#071563"><circle cx="37" cy="33" r="2.8"/><circle cx="32" cy="42" r="2.8"/><circle cx="27" cy="51" r="2.8"/></g>
+  </svg>
+  <h1>كافيه ومطعم ليث</h1>
+  <p lang="en" dir="ltr">LION CAFE AND RESTAURANT</p>
+  <p class="slogan">ليث؟ لأن السلام ينبتُ من القوة</p>
+</header>
+<div class="tiles"></div>
+<nav>
+  <input id="search" type="search" placeholder="دوّر على صنف… مثلاً زنجر" aria-label="بحث في المنيو">
+  <div id="tabs"></div>
+</nav>
+<main id="menu"></main>
+<footer>
+  <p>منية سمنود، جسر النيل، بعد الملعب الحكومي</p>
+  <a href="tel:01038300320">رقم التوصيل: ٠١٠٣٨٣٠٠٣٢٠</a>
+</footer>
+<button id="bar" hidden></button>
+<dialog id="cart">
+  <div class="head"><h2>طلبك</h2><button id="close">إغلاق</button></div>
+  <ul id="lines"></ul>
+  <p id="total"></p>
+  <textarea id="note" rows="3" placeholder="الاسم والعنوان وأي ملاحظات"></textarea>
+  <a id="wa" class="cta" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+  <a class="alt" href="tel:01038300320">أو اطلب بالتليفون</a>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
