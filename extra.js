@@ -1,21 +1,20 @@
-// صور حقيقية: ارفع hero.jpg و crepe.jpg و sandwich.jpg و fries.jpg في فولدر images وهتظهر مكان الرسومات
-const draw = body => `<svg viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`;
-const ART = {
-  crepe: draw('<path fill="#e9b256" d="M20 30Q50 14 80 30L50 92Z"/><path fill="#4f8a3c" d="M24 31q8-14 16-4 9-15 19-1 11-9 17 5z"/><circle cx="40" cy="27" r="6" fill="#c8432c"/><circle cx="60" cy="26" r="7" fill="#a5552a"/><path fill="#1d3a9e" d="M32 54h36L50 92Z"/>'),
-  sandwich: draw('<path fill="#d99a45" d="M14 46Q18 20 50 20t36 26z"/><path fill="#4f8a3c" d="M12 48h76l-8 9-10-6-10 7-11-7-11 7-10-6-10 5z"/><rect x="15" y="57" width="70" height="12" rx="6" fill="#7a3b22"/><path fill="#f4c542" d="M18 57h64L66 66l-8-7z"/><path fill="#d99a45" d="M15 71h70q-2 11-14 11H29q-12 0-14-11z"/>'),
-  fries: draw('<g stroke="#f2bd3d" stroke-width="7"><path d="M32 60L25 22M42 58L39 15M50 58V22M59 58l5-43M68 60l9-35"/></g><path fill="#1d3a9e" d="M24 45q26 16 52 0l-8 44H32z"/><path fill="#dcb76c" d="M50 60l12 19H38z"/>')
+const icon = d => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICONS = {
+  crepe: icon("M11 16L24 44 37 16M9 16q4-9 10-4 5-10 11-1 7-4 9 5zM15 24l15 8M33 24l-14 14"),
+  mix: icon("M6 24h36c-2 11-9 17-18 17S8 35 6 24zM13 24c0-8 9-9 11-3 2-8 12-6 11 3M17 8q-3 3 0 6M27 6q-3 3 0 7"),
+  sandwich: icon("M7 20C9 4 39 4 41 20zM6 26q5-4 9 0t9 0 9 0 9 0M8 31h32M7 36h34q-1 6-7 6H14q-6 0-7-6M18 13h.1M27 11h.1M32 15h.1"),
+  fries: icon("M12 21q12 8 24 0l-4 22H16zM16 22L13 8l5-1 3 17M22 24V5h5v19M29 23l3-17 5 2-4 14")
 };
-const pic = (name, file = name) => `${ART[name]}<img src="images/${file}.jpg" alt="" onerror="this.remove()">`;
 const header = document.querySelector("header");
-header.innerHTML = `<div class="intro">${header.innerHTML}<div class="actions"><a href="#menu">اطلب دلوقتي</a><a href="tel:01038300320">كلّمنا</a></div></div><div class="art">${pic("crepe", "hero")}</div>`;
-const art = header.querySelector(".art");
-header.onpointermove = e => {
-  if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  art.style.transform = `translate(${(e.clientX / innerWidth - .5) * 24}px, ${(e.clientY / innerHeight - .5) * 24}px)`;
-};
+const logo = header.querySelector("svg").outerHTML.replace(/#071563/g, "#fff");
+const picks = ["ميكس ليث ١٤٠", "كريب زنجر ١٣٠", "ساندوتش كرانشي ٩٠", "تشيز فرايز ٥٠", "كريب كفتة ١١٠"].map(t => `<span dir="rtl">${t}</span>`).join("");
+header.innerHTML = `<div class="intro">${logo}<h1><b>ليث</b>كافيه ومطعم</h1><p>كريب وساندوتشات وبطاطس، اختار وابعت طلبك.</p>
+<div class="actions"><a href="#menu">اطلب دلوقتي</a><a href="tel:01038300320">كلّمنا</a></div><p class="slogan">ليث؟ لأن السلام ينبتُ من القوة</p></div>
+<div class="ticker" dir="ltr" aria-hidden="true"><div>${picks}${picks}</div></div>`;
+
 const cats = document.createElement("div");
 cats.className = "cats";
-cats.innerHTML = [["crepe","كريب الفراخ"],["sandwich","ساندوتشات الفراخ"],["fries","البطاطس"]].map(([p, c]) => `<button data-cat="${c}"><span class="pic">${pic(p)}</span>${c}</button>`).join("");
+cats.innerHTML = [["crepe","كريب الفراخ","الكريب"],["mix","الميكسات","الميكسات"],["sandwich","ساندوتشات الفراخ","الساندوتشات"],["fries","البطاطس","البطاطس"]].map(([i, c, label]) => `<button data-cat="${c}">${ICONS[i]}<span>${label}</span></button>`).join("");
 document.querySelector(".tiles").after(cats);
 cats.onclick = e => {
   const b = e.target.closest("button");
